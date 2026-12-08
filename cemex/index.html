@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEMEX SJR | Plataforma Integral de Operaciones y Ventas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cemex-navy: #001B44;
+            --cemex-blue: #00388C;
+            --cemex-electric: #0066FF;
+            --cemex-red: #E4002B;
+            --cemex-red-dark: #B50022;
+            --cemex-amber: #F59E0B;
+            --cemex-emerald: #10B981;
+            --cemex-purple: #6366F1;
+            --bg-surface: #F1F5F9;
+        }
+
+        body {
+            background-color: var(--bg-surface);
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+
+        /* ========================================================= */
+        /* PANTALLA DE BLOQUEO OBLIGATORIO (LOGIN / REGISTRO)        */
+        /* ========================================================= */
+        #pantallaBloqueo {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(228, 0, 43, 0.28) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(0, 102, 255, 0.35) 0%, transparent 50%),
+                linear-gradient(135deg, #00112B 0%, #002868 50%, #0A192F 100%),
+                url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=80') center/cover;
+            background-blend-mode: normal, normal, multiply, normal;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .login-glass {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+            overflow: hidden;
+            max-width: 1020px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .login-sidebar {
+            background: linear-gradient(160deg, var(--cemex-navy) 0%, var(--cemex-blue) 65%, #0052CC 100%);
+            color: white;
+            padding: 45px 38px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-sidebar::after {
+            content: '';
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(228, 0, 43, 0.45), transparent 70%);
+            bottom: -60px;
+            right: -60px;
+            border-radius: 50%;
+        }
+
+        .role-selector-pill {
+            border: 2px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #F8FAFC;
+        }
+
+        .role-selector-pill:hover {
+            transform: translateY(-3px);
+            border-color: #94A3B8;
+        }
+
+        .role-selector-pill.active-cliente {
+            border-color: var(--cemex-electric);
+            background: linear-gradient(145deg, #EFF6FF, #DBEAFE);
+            box-shadow: 0 8px 20px rgba(0, 102, 255, 0.18);
+        }
+        .role-selector-pill.active-conductor {
+            border-color: var(--cemex-amber);
+            background: linear-gradient(145deg, #FFFBEB, #FEF3C7);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.2);
+        }
+        .role-selector-pill.active-admin {
+            border-color: var(--cemex-red);
+            background: linear-gradient(145deg, #FFF1F2, #FFE4E6);
+            box-shadow: 0 8px 20px rgba(228, 0, 43, 0.18);
+        }
+
+        /* ========================================================= */
+        /* BARRAS Y NAVEGACIÓN DE LA PLATAFORMA                      */
+        /* ========================================================= */
+        .top-banner {
+            background: linear-gradient(90deg, #000F29 0%, #00235B 50%, #000F29 100%);
+            color: white;
+            padding: 9px 0;
+            border-bottom: 3px solid var(--cemex-red);
+            font-size: 0.85rem;
+        }
+
+        .navbar-cemex {
+            background: linear-gradient(90deg, var(--cemex-navy) 0%, var(--cemex-blue) 100%);
+            box-shadow: 0 6px 25px rgba(0, 27, 68, 0.22);
+        }
+
+        .btn-cemex {
+            background: linear-gradient(135deg, var(--cemex-red) 0%, #FF1E42 100%);
+            color: white;
+            border: none;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(228, 0, 43, 0.35);
+            transition: all 0.2s;
+        }
+        .btn-cemex:hover {
+            background: linear-gradient(135deg, var(--cemex-red-dark) 0%, var(--cemex-red) 100%);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .hero-portal {
+            background:
+                linear-gradient(120deg, rgba(0, 20, 56, 0.92) 0%, rgba(0, 56, 140, 0.86) 60%, rgba(228, 0, 43, 0.75) 100%),
+                url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80') center/cover;
+            color: white;
+            padding: 48px 0;
+            border-bottom: 4px solid var(--cemex-amber);
+        }
+
+        .section-title {
+            border-left: 5px solid var(--cemex-red);
+            padding-left: 14px;
+            color: var(--cemex-navy);
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .product-card {
+            border: none;
+            border-radius: 18px;
+            background: white;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+            overflow: hidden;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px rgba(0, 56, 140, 0.14);
+        }
+
+        .product-header-strip { height: 6px; width: 100%; }
+        .strip-Cemento { background: linear-gradient(90deg, #0066FF, #38BDF8); }
+        .strip-Concreto { background: linear-gradient(90deg, #E4002B, #FB7185); }
+        .strip-Agregados { background: linear-gradient(90deg, #F59E0B, #FBBF24); }
+        .strip-Acero { background: linear-gradient(90deg, #10B981, #34D399); }
+
+        .kpi-card {
+            border: none;
+            border-radius: 18px;
+            color: white;
+            padding: 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        .kpi-blue { background: linear-gradient(135deg, #00388C 0%, #0066FF 100%); }
+        .kpi-emerald { background: linear-gradient(135deg, #059669 0%, #10B981 100%); }
+        .kpi-amber { background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%); }
+        .kpi-red { background: linear-gradient(135deg, #BE123C 0%, #E4002B 100%); }
+
+        .star-btn { font-size: 1.7rem; cursor: pointer; color: #CBD5E1; transition: 0.2s; }
+        .star-btn.active { color: #F59E0B; transform: scale(1.1); }
+
+        .notif-badge { position: absolute; top: -6px; right: -6px; font-size: 0.7rem; }
+        .notif-item-unread { background: #EFF6FF; border-left: 4px solid var(--cemex-electric); }
+        .notif-item-stock { background: #FFFBEB; border-left: 4px solid var(--cemex-amber); }
+
+        .stock-alert-box {
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+            border: 1px solid #F59E0B;
+            color: #92400E;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =================================================================== -->
+    <!-- 0. PANTALLA DE ACCESO OBLIGATORIO (SIN CONTRASEÑAS VISIBLES NI DEMO) -->
+    <!-- =================================================================== -->
+    <div id="pantallaBloqueo">
+        <div class="login-glass">
+            <div class="row g-0">
+                <!-- Columna Izquierda -->
+                <div class="col-lg-5 login-sidebar d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-4">
+                            <span class="badge bg-danger px-3 py-2 fs-6 fw-bold">CEMEX</span>
+                            <span class="fw-bold text-warning tracking-wide">PLANTA SAN JUAN DEL RÍO</span>
+                        </div>
+                        <h2 class="fw-bold mb-3">Plataforma Integral de Logística y Ventas</h2>
+                        <p class="text-light opacity-75 small mb-4">
+                            Sistema centralizado con control de acceso por perfil para operaciones en Querétaro, Guanajuato e Hidalgo.
+                        </p>
+
+                        <div class="p-3 rounded-4 mb-3" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);">
+                            <div class="fw-bold text-warning small mb-1">🛡️ Acceso Protegido por Rol</div>
+                            <p class="small mb-0 opacity-90">Selecciona tu perfil operativo e ingresa tu clave asignada para acceder a tu entorno.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-top border-white border-opacity-25">
+                        <span id="badgeServidor" class="badge bg-info text-dark">Verificando servidor...</span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formulario de Acceso o Registro -->
+                <div class="col-lg-7 p-4 p-md-5 bg-white">
+                    <ul class="nav nav-pills nav-fill bg-light p-1 rounded-pill mb-4" id="tabsAuth">
+                        <li class="nav-item">
+                            <button class="nav-link active rounded-pill fw-bold" id="tabBtnLogin" onclick="cambiarTabAuth('login')">🔐 Iniciar Sesión</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link rounded-pill fw-bold" id="tabBtnRegistro" onclick="cambiarTabAuth('registro')">📝 Registrar Nuevo Cliente</button>
+                        </li>
+                    </ul>
+
+                    <!-- FORMULARIO 1: INICIAR SESIÓN -->
+                    <div id="formLoginBox">
+                        <h4 class="fw-bold text-dark mb-1">Bienvenido de nuevo</h4>
+                        <p class="text-muted small mb-3">Elige tu perfil e ingresa tu contraseña para continuar:</p>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-4">
+                                <div class="role-selector-pill active-cliente" id="pill_cliente" onclick="seleccionarRolLogin('cliente')">
+                                    <div class="fs-3">👤</div>
+                                    <div class="fw-bold small">Cliente</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="role-selector-pill" id="pill_conductor" onclick="seleccionarRolLogin('conductor')">
+                                    <div class="fs-3">🚛</div>
+                                    <div class="fw-bold small">Chofer</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="role-selector-pill" id="pill_admin" onclick="seleccionarRolLogin('admin')">
+                                    <div class="fs-3">🔐</div>
+                                    <div class="fw-bold small">Admin</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="rolLogin" value="cliente">
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small">Contraseña de Acceso</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-light">🔑</span>
+                                <input type="password" id="passLogin" class="form-control" placeholder="Ingresa tu contraseña" onkeydown="if(event.key==='Enter') ejecutarLogin()">
+                            </div>
+                        </div>
+
+                        <div id="alertaErrorLogin" class="alert alert-danger py-2 small fw-bold" style="display:none;"></div>
+
+                        <button class="btn btn-cemex btn-lg w-100 rounded-3" onclick="ejecutarLogin()">
+                            Ingresar a la Plataforma →
+                        </button>
+                    </div>
+
+                    <!-- FORMULARIO 2: REGISTRO DE NUEVO CLIENTE -->
+                    <div id="formRegistroBox" style="display:none;">
+                        <h4 class="fw-bold text-dark mb-1">Alta de Nuevo Cliente</h4>
+                        <p class="text-muted small mb-3">Crea una cuenta de obra o constructora para cotizar y realizar pedidos.</p>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Nombre de la Empresa / Obra</label>
+                            <input type="text" id="regNombre" class="form-control" placeholder="Ej. Desarrollos Querétaro S.A.">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Correo Corporativo</label>
+                            <input type="email" id="regCorreo" class="form-control" placeholder="compras@empresa.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Crea tu Contraseña</label>
+                            <input type="password" id="regPass" class="form-control" placeholder="Mínimo 4 caracteres">
+                        </div>
+
+                        <button class="btn btn-primary btn-lg w-100 fw-bold rounded-3" onclick="registrarNuevoCliente()">
+                            ✅ Crear Cuenta y Entrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CONTENIDO DE LA PLATAFORMA (SOLO VISIBLE TRAS AUTENTICACIÓN)        -->
+    <!-- =================================================================== -->
+    <div id="appProtegida" style="display:none;">
+
+        <!-- BANNER SUPERIOR DE SESIÓN -->
+        <div class="top-banner">
+            <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-danger">PLANTA SJR</span>
+                    <span>Cobertura Regional: Querétaro, Guanajuato e Hidalgo</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-warning text-dark px-3 py-2 fw-bold" id="textoRolActivo"></span>
+                    <button class="btn btn-sm btn-outline-light fw-bold" onclick="cerrarSesion()">🚪 Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BARRA DE NAVEGACIÓN DINÁMICA -->
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-cemex sticky-top">
+            <div class="container">
+                <a class="navbar-brand fw-bold fs-4 d-flex align-items-center gap-2" href="#" onclick="irInicioRol()">
+                    <span>CEMEX</span>
+                    <span class="badge bg-danger fs-6">SJR</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuNav">
+                    <ul class="navbar-nav me-auto gap-1" id="menuDinamicoRol"></ul>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <button id="btnNotifAdmin" class="btn btn-outline-warning position-relative fw-bold" style="display:none;" data-bs-toggle="offcanvas" data-bs-target="#notifCanvas" onclick="marcarNotifsLeidas()">
+                            🔔 Alertas Admin
+                            <span class="badge rounded-pill bg-danger notif-badge" id="badgeNotifAdmin">0</span>
+                        </button>
+
+                        <button id="btnCarritoNav" class="btn btn-warning fw-bold shadow-sm" style="display:none;" data-bs-toggle="offcanvas" data-bs-target="#carritoCanvas">
+                            🛒 Carrito <span class="badge bg-dark text-white" id="badgeCarrito">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- =============================================================== -->
+        <!-- ENTORNO A: CLIENTE                                              -->
+        <!-- =============================================================== -->
+        <div id="entornoCliente" style="display:none;">
+            <header class="hero-portal">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <span class="badge bg-warning text-dark fw-bold mb-2 px-3 py-1">PORTAL DE CLIENTES Y OBRAS</span>
+                            <h1 class="display-5 fw-bold mb-2">Soluciones Integrales en Cemento y Concreto</h1>
+                            <p class="lead opacity-90 mb-0">Cotiza por dimensiones exactas, consulta existencias en tiempo real y da seguimiento a tus pedidos y garantías.</p>
+                        </div>
+                        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                            <button class="btn btn-warning btn-lg fw-bold shadow" onclick="mostrarSeccionCliente('portal')">
+                                📦 Ver Mis Pedidos y Garantías
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="container my-5">
+                <!-- TIENDA, FAVORITOS, COTIZADOR Y RESEÑAS -->
+                <div id="subVistaClienteTienda">
+                    <section id="catalogo" class="mb-5">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+                            <div>
+                                <h2 class="section-title mb-1">Catálogo de Productos y Disponibilidad</h2>
+                                <small class="text-muted">Consulta existencias inmediatas en Planta San Juan del Río.</small>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <input type="text" id="buscadorProd" class="form-control form-control-sm" style="width: 210px;" placeholder="🔍 Buscar material..." onkeyup="renderTodo()">
+                                <div class="btn-group btn-group-sm">
+                                    <button type="button" class="btn btn-primary active" onclick="filtrarCat('Todos', this)">Todos</button>
+                                    <button type="button" class="btn btn-outline-primary" onclick="filtrarCat('Cemento', this)">Cemento</button>
+                                    <button type="button" class="btn btn-outline-primary" onclick="filtrarCat('Concreto', this)">Concreto</button>
+                                    <button type="button" class="btn btn-outline-primary" onclick="filtrarCat('Agregados', this)">Agregados</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-4" id="gridProductos"></div>
+                    </section>
+
+                    <section id="favoritos" class="p-4 bg-white rounded-4 shadow-sm border mb-5">
+                        <h3 class="section-title mb-3">❤️ Mis Productos Frecuentes (Favoritos)</h3>
+                        <div class="row g-3" id="gridFavoritos"></div>
+                    </section>
+
+                    <section id="cotizador" class="p-4 bg-white rounded-4 shadow-sm border mb-5">
+                        <div class="d-flex align-items-center justify-content-between flex-wrap mb-2">
+                            <h3 class="section-title mb-0">📐 Cotizador Inteligente por Dimensiones</h3>
+                            <span class="badge bg-primary-subtle text-primary fw-bold">Cálculo de Volumen Exacto</span>
+                        </div>
+                        <p class="text-muted small">Calcula los metros cúbicos de concreto o toneladas de cemento requeridos para tu obra.</p>
+                        <div class="row g-3">
+                            <div class="col-md-2">
+                                <label class="form-label fw-bold small">Largo (mts)</label>
+                                <input type="number" id="cLargo" class="form-control" step="0.1" placeholder="10">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label fw-bold small">Ancho (mts)</label>
+                                <input type="number" id="cAncho" class="form-control" step="0.1" placeholder="8">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold small">Grosor / Espesor (mts)</label>
+                                <input type="number" id="cGrosor" class="form-control" step="0.01" placeholder="0.15">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold small">Margen de desperdicio</label>
+                                <select id="cMargen" class="form-select">
+                                    <option value="1">0% (Medida exacta)</option>
+                                    <option value="1.05" selected>+5% Recomendado</option>
+                                    <option value="1.10">+10% Terreno irregular</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button class="btn btn-cemex w-100" onclick="calcularObra()">Calcular</button>
+                            </div>
+                        </div>
+                        <div id="resultadoObra" class="alert alert-info mt-3 mb-0 rounded-3" style="display:none;"></div>
+                    </section>
+
+                    <section id="resenas" class="row g-4 mb-5">
+                        <div class="col-md-5">
+                            <div class="card border-0 rounded-4 p-4 shadow-sm h-100">
+                                <h4 class="section-title mb-3">⭐ Calificar Servicio</h4>
+                                <div class="mb-2">
+                                    <span class="star-btn active" onclick="setEstrellas(1)">★</span>
+                                    <span class="star-btn active" onclick="setEstrellas(2)">★</span>
+                                    <span class="star-btn active" onclick="setEstrellas(3)">★</span>
+                                    <span class="star-btn active" onclick="setEstrellas(4)">★</span>
+                                    <span class="star-btn active" onclick="setEstrellas(5)">★</span>
+                                </div>
+                                <textarea id="textoResena" class="form-control mb-3" rows="3" placeholder="Comparte tu experiencia sobre la puntualidad y calidad..."></textarea>
+                                <button class="btn btn-primary fw-bold" onclick="enviarResena()">Publicar Opinión</button>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card border-0 rounded-4 p-4 shadow-sm h-100">
+                                <h4 class="fw-bold text-primary mb-3">Opiniones de Clientes</h4>
+                                <div id="listaResenas" style="max-height: 250px; overflow-y: auto;"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="nosotros" class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card border-0 rounded-4 h-100 shadow-sm p-4 border-top border-4 border-primary">
+                                <h5 class="fw-bold text-primary">🏭 Nosotros y Planta SJR</h5>
+                                <p class="small text-muted mb-0">Planta de producción, Centro Logístico y Oficinas con estricto control de calidad.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-0 rounded-4 h-100 shadow-sm p-4 border-top border-4 border-warning">
+                                <h5 class="fw-bold text-warning">🚛 Centro Logístico</h5>
+                                <p class="small text-muted mb-0">Cobertura regional en Querétaro, Guanajuato e Hidalgo con flotilla de ollas y tolvas.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-0 rounded-4 h-100 shadow-sm p-4 border-top border-4 border-success">
+                                <h5 class="fw-bold text-success">🌱 Sostenibilidad</h5>
+                                <p class="small text-muted mb-0">Economía circular, reducción de huella de carbono y uso responsable del agua.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- PORTAL OPERATIVO DEL CLIENTE -->
+                <div id="subVistaClientePortal" style="display:none;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="section-title mb-0">Seguimiento de Pedidos, Garantías y Obras</h2>
+                        <button class="btn btn-primary btn-sm fw-bold" onclick="mostrarSeccionCliente('tienda')">← Volver al Catálogo</button>
+                    </div>
+
+                    <div class="card border-0 rounded-4 shadow-sm mb-4">
+                        <div class="card-header bg-dark text-white fw-bold rounded-top-4">📦 Estatus de Pedidos en Tiempo Real</div>
+                        <div class="card-body table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr><th>Folio</th><th>Material</th><th>Total</th><th>Avance Logístico</th><th>Estatus</th></tr>
+                                </thead>
+                                <tbody id="tablaPedidosCliente"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-5">
+                            <div class="card border-0 rounded-4 shadow-sm h-100">
+                                <div class="card-header bg-danger text-white fw-bold rounded-top-4">⚠️ Reporte Formal de Calidad</div>
+                                <div class="card-body">
+                                    <label class="form-label small fw-bold">Motivo de insatisfacción:</label>
+                                    <select id="repFalla" class="form-select form-select-sm mb-2">
+                                        <option>Consistencia / Revenimiento inadecuado</option>
+                                        <option>Concreto muy seco al recibirlo</option>
+                                        <option>Concreto muy aguado</option>
+                                        <option>Producto dañado o incompleto</option>
+                                    </select>
+                                    <label class="form-label small fw-bold">Detalles para activar protocolo de planta:</label>
+                                    <textarea id="repDesc" class="form-control form-control-sm mb-3" rows="3"></textarea>
+                                    <button class="btn btn-danger btn-sm w-100 fw-bold" onclick="enviarIncidente()">Activar Protocolo Técnico</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-7">
+                            <div class="card border-0 rounded-4 shadow-sm h-100">
+                                <div class="card-header bg-secondary text-white fw-bold rounded-top-4">🛡️ Historial de Incidentes y Garantías</div>
+                                <div class="card-body table-responsive">
+                                    <table class="table table-sm align-middle">
+                                        <thead><tr><th>Problema</th><th>Descripción</th><th>Resolución de Garantía</th></tr></thead>
+                                        <tbody id="tablaIncidentesCliente"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 rounded-4 shadow-sm">
+                        <div class="card-header bg-primary text-white fw-bold rounded-top-4">📸 Galería y Observaciones de Entregas Anteriores</div>
+                        <div class="card-body">
+                            <div class="row g-2 mb-4 border-bottom pb-3">
+                                <div class="col-md-3"><input type="text" id="fotoObra" class="form-control form-control-sm" placeholder="Nombre de la obra"></div>
+                                <div class="col-md-4"><input type="text" id="fotoUrl" class="form-control form-control-sm" value="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80" placeholder="URL de imagen"></div>
+                                <div class="col-md-3"><input type="text" id="fotoObs" class="form-control form-control-sm" placeholder="Observaciones..."></div>
+                                <div class="col-md-2"><button class="btn btn-primary btn-sm w-100 fw-bold" onclick="guardarFotoObra()">+ Adjuntar Foto</button></div>
+                            </div>
+                            <div class="row g-3" id="gridGaleria"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- ENTORNO B: CHOFER                                               -->
+        <!-- =============================================================== -->
+        <div id="entornoConductor" class="container my-5" style="display:none;">
+            <div class="p-4 rounded-4 text-white mb-4 shadow" style="background: linear-gradient(135deg, #001B44, #0057B8);">
+                <span class="badge bg-warning text-dark fw-bold mb-1">LOGÍSTICA Y TRANSPORTE</span>
+                <h2 class="fw-bold mb-0">🚛 Portal del Chofer | Registro de Llegadas a Obra</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <div class="card border-0 rounded-4 p-4 shadow-sm border-top border-4 border-warning">
+                        <h5 class="fw-bold mb-3">Documentar Llegada a Obra</h5>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Hora exacta de llegada:</label>
+                            <div class="input-group">
+                                <input type="time" id="horaLlegada" class="form-control" value="14:30">
+                                <button class="btn btn-outline-primary fw-bold" type="button" onclick="ponerHoraActual()">Hora Actual</button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Estado / Posibles demoras:</label>
+                            <select id="motivoDemora" class="form-select">
+                                <option>Llegada puntual sin demoras</option>
+                                <option>Tráfico pesado en carretera</option>
+                                <option>Acceso de obra no estaba listo</option>
+                                <option>Espera por descarga de unidad previa</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-warning fw-bold w-100 py-2" onclick="registrarLlegada()">⏱️ Registrar Hora de Llegada</button>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <div class="card border-0 rounded-4 p-4 shadow-sm">
+                        <h5 class="fw-bold mb-3">Bitácora de Tiempos de Atención</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light"><tr><th>Chofer / Unidad</th><th>Hora Llegada</th><th>Observación / Demora</th></tr></thead>
+                                <tbody id="tablaLlegadas"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- ENTORNO C: ADMINISTRADOR                                        -->
+        <!-- =============================================================== -->
+        <div id="entornoAdmin" class="container my-5" style="display:none;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+                <div>
+                    <span class="badge bg-danger mb-1">ADMINISTRACIÓN CENTRAL</span>
+                    <h2 class="section-title mb-0">Panel de Control Total | CEMEX SJR</h2>
+                </div>
+                <button class="btn btn-outline-danger btn-sm fw-bold" data-bs-toggle="offcanvas" data-bs-target="#notifCanvas" onclick="marcarNotifsLeidas()">
+                    🔔 Centro de Alertas (<span id="countNotifInline">0</span>)
+                </button>
+            </div>
+
+            <!-- KPIs -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="kpi-card kpi-blue">
+                        <small class="opacity-75 fw-bold">INGRESOS TOTALES</small>
+                        <h3 class="fw-bold mb-0 mt-1" id="adminVentasTotal">$0.00</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card kpi-emerald">
+                        <small class="opacity-75 fw-bold">PEDIDOS ACTIVOS</small>
+                        <h3 class="fw-bold mb-0 mt-1" id="adminPedidosCount">0</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card kpi-amber">
+                        <small class="opacity-75 fw-bold">PRODUCTOS STOCK BAJO</small>
+                        <h3 class="fw-bold mb-0 mt-1" id="adminStockBajoCount">0</h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi-card kpi-red">
+                        <small class="opacity-75 fw-bold">REPORTES CALIDAD</small>
+                        <h3 class="fw-bold mb-0 mt-1" id="adminIncidentesCount">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PESTAÑAS DE GESTIÓN -->
+            <ul class="nav nav-pills mb-3 bg-white p-2 rounded-4 shadow-sm" id="adminTabs">
+                <li class="nav-item">
+                    <button class="nav-link active fw-bold" data-bs-toggle="tab" data-bs-target="#tabProductos">📦 Inventario y Productos</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#tabPedidos">🚚 Despacho de Pedidos</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#tabAccesos">🔐 Usuarios y Permisos</button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#tabGarantias">🛡️ Calidad y Bitácora</button>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+                <!-- TAB 1: INVENTARIO Y PRODUCTOS -->
+                <div class="tab-pane fade show active" id="tabProductos">
+                    <div class="card border-0 rounded-4 shadow-sm">
+                        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center rounded-top-4">
+                            <span class="fw-bold">Catálogo de Productos y Control de Stock Mínimo</span>
+                            <button class="btn btn-sm btn-success fw-bold" onclick="abrirModalProducto()">+ Nuevo Producto</button>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr><th>Categoría</th><th>Producto</th><th>Precio</th><th>Stock Actual</th><th>Mínimo Alerta</th><th>Acciones</th></tr>
+                                </thead>
+                                <tbody id="tablaProductosAdmin"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: DESPACHO DE PEDIDOS -->
+                <div class="tab-pane fade" id="tabPedidos">
+                    <div class="card border-0 rounded-4 shadow-sm">
+                        <div class="card-header bg-dark text-white fw-bold rounded-top-4">Control de Despacho y Estatus de Pedidos</div>
+                        <div class="card-body table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light"><tr><th>Folio</th><th>Cliente</th><th>Detalle</th><th>Total</th><th>Estatus</th></tr></thead>
+                                <tbody id="tablaPedidosAdmin"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: USUARIOS Y NIVELES DE ACCESO -->
+                <div class="tab-pane fade" id="tabAccesos">
+                    <div class="card border-0 rounded-4 shadow-sm">
+                        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center rounded-top-4">
+                            <span class="fw-bold">Gestión de Cuentas y Niveles de Acceso</span>
+                            <button class="btn btn-sm btn-success fw-bold" onclick="abrirModalUsuario()">+ Agregar Nuevo Usuario</button>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light"><tr><th>Nombre / Empresa</th><th>Correo</th><th>Rol</th><th>Contraseña</th><th>Nivel de Acceso</th><th>Acciones</th></tr></thead>
+                                <tbody id="tablaUsuariosAdmin"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: CALIDAD Y BITÁCORA -->
+                <div class="tab-pane fade" id="tabGarantias">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card border-0 rounded-4 shadow-sm">
+                                <div class="card-header bg-danger text-white fw-bold rounded-top-4">Resolución de Reportes de Calidad</div>
+                                <div class="card-body table-responsive">
+                                    <table class="table table-sm align-middle">
+                                        <thead><tr><th>Falla</th><th>Detalle</th><th>Resolución</th></tr></thead>
+                                        <tbody id="tablaIncidentesAdmin"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-0 rounded-4 shadow-sm">
+                                <div class="card-header bg-warning text-dark fw-bold rounded-top-4">Bitácora de Llegadas de Choferes</div>
+                                <div class="card-body table-responsive">
+                                    <table class="table table-sm align-middle">
+                                        <thead><tr><th>Chofer</th><th>Hora</th><th>Observación</th></tr></thead>
+                                        <tbody id="tablaLlegadasAdmin"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="bg-dark text-white text-center py-3 mt-5">
+            <small>CEMEX Planta San Juan del Río | Plataforma de Operaciones, Logística y Ventas</small>
+        </footer>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- OFFCANVAS 1: CARRITO DE COMPRAS                                     -->
+    <!-- =================================================================== -->
+    <aside class="offcanvas offcanvas-end" id="carritoCanvas">
+        <div class="offcanvas-header text-white" style="background: linear-gradient(135deg, #001B44, #00388C);">
+            <h5 class="offcanvas-title fw-bold">🛒 Carrito de Compras</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column justify-content-between">
+            <div id="listaCarrito" style="overflow-y: auto;"></div>
+            <div class="border-top pt-3">
+                <div id="avisoStockCarrito" class="stock-alert-box mb-3" style="display:none;"></div>
+                <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+                    <span>Total Estimado:</span>
+                    <span class="text-success" id="totalCarrito">$0.00</span>
+                </div>
+                <button class="btn btn-cemex w-100 btn-lg rounded-3" onclick="confirmarCompra()">Confirmar Orden de Pedido</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =================================================================== -->
+    <!-- OFFCANVAS 2: CENTRO DE NOTIFICACIONES AL ADMINISTRADOR              -->
+    <!-- =================================================================== -->
+    <aside class="offcanvas offcanvas-end" id="notifCanvas">
+        <div class="offcanvas-header bg-dark text-white">
+            <h5 class="offcanvas-title fw-bold">🔔 Alertas y Notificaciones</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <small class="text-muted">Eventos en tiempo real:</small>
+                <button class="btn btn-sm btn-outline-secondary" onclick="limpiarNotifs()">Limpiar historial</button>
+            </div>
+            <div id="listaNotificaciones"></div>
+        </div>
+    </aside>
+
+    <!-- =================================================================== -->
+    <!-- MODAL: CREAR / EDITAR PRODUCTO Y STOCK                              -->
+    <!-- =================================================================== -->
+    <div class="modal fade" id="modalProducto" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content p-4 rounded-4 border-0 shadow">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0" id="tituloModalProd">Gestionar Producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <input type="hidden" id="editProdId">
+                <div class="mb-2">
+                    <label class="form-label small fw-bold">Categoría</label>
+                    <select id="editProdCat" class="form-select">
+                        <option value="Cemento">Cemento</option>
+                        <option value="Concreto">Concreto</option>
+                        <option value="Agregados">Agregados</option>
+                        <option value="Acero">Acero</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-bold">Nombre del Producto</label>
+                    <input type="text" id="editProdNombre" class="form-control">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-bold">Descripción Técnica</label>
+                    <input type="text" id="editProdDesc" class="form-control">
+                </div>
+                <div class="row g-2 mb-2">
+                    <div class="col-6">
+                        <label class="form-label small fw-bold">Unidad</label>
+                        <input type="text" id="editProdUnidad" class="form-control" placeholder="Tonelada, m3, Bulto">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-bold">Precio Unitario ($ MXN)</label>
+                        <input type="number" id="editProdPrecio" class="form-control">
+                    </div>
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label small fw-bold text-primary">Stock Disponible</label>
+                        <input type="number" id="editProdStock" class="form-control" value="20">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-bold text-danger">Mínimo para Alerta</label>
+                        <input type="number" id="editProdStockMin" class="form-control" value="5">
+                    </div>
+                </div>
+                <button class="btn btn-cemex w-100" onclick="guardarProductoAdmin()">Guardar Producto</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL: AGREGAR / EDITAR USUARIO                                     -->
+    <!-- =================================================================== -->
+    <div class="modal fade" id="modalUsuario" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content p-4 rounded-4 border-0 shadow">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0" id="tituloModalUsr">Registrar / Editar Usuario</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <input type="hidden" id="editUsrId">
+                <div class="mb-2">
+                    <label class="form-label small fw-bold">Nombre Completo o Empresa</label>
+                    <input type="text" id="editUsrNombre" class="form-control">
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-bold">Correo Electrónico</label>
+                    <input type="email" id="editUsrCorreo" class="form-control">
+                </div>
+                <div class="row g-2 mb-2">
+                    <div class="col-6">
+                        <label class="form-label small fw-bold">Rol</label>
+                        <select id="editUsrRol" class="form-select">
+                            <option value="cliente">Cliente</option>
+                            <option value="conductor">Chofer</option>
+                            <option value="admin">Administrador</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-bold">Contraseña</label>
+                        <input type="text" id="editUsrPass" class="form-control">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Nivel de Acceso</label>
+                    <select id="editUsrAcceso" class="form-select">
+                        <option>Solo lectura</option>
+                        <option selected>Edición de pedidos</option>
+                        <option>Aprobación de pagos</option>
+                        <option>Registro de llegadas</option>
+                        <option>Control total</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary w-100 fw-bold" onclick="guardarUsuarioAdmin()">Guardar Usuario</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const respaldoLocal = {
+            productos: [
+                { id_producto: 1, categoria: 'Cemento', nombre: 'Cemento CPC 30', descripcion: 'Uso general en albañilería, castillos y estructuras convencionales.', unidad: 'Tonelada', precio: 3850, stock: 18, stockMinimo: 5 },
+                { id_producto: 2, categoria: 'Cemento', nombre: 'Cemento CPC 40', descripcion: 'Alta resistencia inicial para elementos estructurales exigentes.', unidad: 'Tonelada', precio: 4150, stock: 4, stockMinimo: 5 },
+                { id_producto: 3, categoria: 'Concreto', nombre: 'Concreto Premezclado MR-42', descripcion: 'Bombeable de alta resistencia con revenimiento controlado en planta.', unidad: 'm3', precio: 2450, stock: 25, stockMinimo: 8 },
+                { id_producto: 4, categoria: 'Agregados', nombre: 'Grava y Arena Hidráulica', descripcion: 'Material triturado lavado de alta pureza granulométrica.', unidad: 'm3', precio: 520, stock: 6, stockMinimo: 6 }
+            ],
+            favoritos: ['3'],
+            pedidos: [
+                { id_pedido: 101, cliente: 'Constructora Bajío S.A.', detalle: '12 m3 Concreto Premezclado MR-42', total: 29400, estatus: 'En tránsito', nota_reposicion: '' },
+                { id_pedido: 100, cliente: 'Constructora Bajío S.A.', detalle: '5 Tonelada Cemento CPC 40', total: 20750, estatus: 'Entregado', nota_reposicion: '' }
+            ],
+            incidentes: [
+                { id_incidente: 1, tipo_falla: 'Consistencia / Revenimiento bajo', descripcion: 'Mezcla llegó ligeramente seca en losa norte', resolucion_garantia: 'Garantía aprobada: Se envió aditivo fluidificante sin costo' }
+            ],
+            galeria: [
+                { nombre_obra: 'Cimentación Nave Industrial', url_imagen: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80', observaciones: 'Excelente consistencia y fraguado uniforme.' }
+            ],
+            llegadas: [
+                { conductor: 'Juan Pérez (Olla 04)', hora_llegada: '11:15', motivo_demora: 'Llegada puntual sin demoras' }
+            ],
+            usuarios: [
+                { id_usuario: 1, nombre: 'Constructora Bajío S.A.', correo: 'cliente@obra.com', rol: 'cliente', password: 'cliente123', nivel_acceso: 'Edición de pedidos' },
+                { id_usuario: 2, nombre: 'Juan Pérez (Chofer Olla 04)', correo: 'chofer@cemex.com', rol: 'conductor', password: 'chofer123', nivel_acceso: 'Registro de llegadas' },
+                { id_usuario: 3, nombre: 'Administrador Planta SJR', correo: 'admin@cemex.com', rol: 'admin', password: 'admin123', nivel_acceso: 'Control total' }
+            ],
+            resenas: [
+                { cliente: 'Constructora Bajío S.A.', estrellas: 5, comentario: 'Excelente puntualidad de la olla y calidad del concreto MR-42.' }
+            ],
+            notificaciones: [
+                { id: 1, tipo: 'stock', titulo: '⚠️ Stock próximo a agotarse', mensaje: 'Cemento CPC 40 tiene solo 4 Tonelada disponibles. Clientes notificados de entrega completa en 5 días a 1 semana.', fecha: 'Hoy, 10:15', leida: false }
+            ]
+        };
+
+        let dbData = JSON.parse(localStorage.getItem('cemex_sjr_xampp_v1')) || respaldoLocal;
+        let carrito = [];
+        let usuarioActual = null;
+        let categoriaFiltro = 'Todos';
+        let estrellasSeleccionadas = 5;
+        let usandoXAMPP = false;
+        let modalProdObj, modalUsrObj;
+
+        window.onload = function() {
+            modalProdObj = new bootstrap.Modal(document.getElementById('modalProducto'));
+            modalUsrObj = new bootstrap.Modal(document.getElementById('modalUsuario'));
+            conectarServidor();
+        };
+
+        function conectarServidor() {
+            const badge = document.getElementById('badgeServidor');
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                fetch('api.php?accion=cargar_todo')
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data && data.productos) {
+                            dbData = data;
+                            usandoXAMPP = true;
+                            badge.className = 'badge bg-success';
+                            badge.innerText = '🟢 Conectado a XAMPP (MySQL)';
+                        } else {
+                            activarLocal(badge);
+                        }
+                        if (usuarioActual) renderTodo();
+                    })
+                    .catch(() => activarLocal(badge));
+            } else {
+                activarLocal(badge);
+            }
+        }
+
+        function activarLocal(badge) {
+            usandoXAMPP = false;
+            badge.className = 'badge bg-info text-dark';
+            badge.innerText = '💻 Modo Local Activo';
+        }
+
+        function guardarLocal() {
+            localStorage.setItem('cemex_sjr_xampp_v1', JSON.stringify(dbData));
+            renderTodo();
+        }
+
+        function enviarAPI(formData, callbackLocal) {
+            if (usandoXAMPP) {
+                fetch('api.php', { method: 'POST', body: formData })
+                    .then(r => r.json())
+                    .then(res => {
+                        if (res.mensaje) alert("✅ " + res.mensaje);
+                        conectarServidor();
+                    });
+            } else {
+                callbackLocal();
+                guardarLocal();
+            }
+        }
+
+        // --- LOGIN Y REGISTRO ---
+        function cambiarTabAuth(tab) {
+            document.getElementById('tabBtnLogin').classList.toggle('active', tab === 'login');
+            document.getElementById('tabBtnRegistro').classList.toggle('active', tab === 'registro');
+            document.getElementById('formLoginBox').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('formRegistroBox').style.display = tab === 'registro' ? 'block' : 'none';
+            document.getElementById('alertaErrorLogin').style.display = 'none';
+        }
+
+        function seleccionarRolLogin(rol) {
+            document.getElementById('rolLogin').value = rol;
+            document.getElementById('passLogin').value = '';
+            document.getElementById('alertaErrorLogin').style.display = 'none';
+            ['cliente', 'conductor', 'admin'].forEach(r => {
+                document.getElementById('pill_' + r).className = 'role-selector-pill';
+            });
+            document.getElementById('pill_' + rol).classList.add('active-' + rol);
+        }
+
+        function ejecutarLogin() {
+            const rol = document.getElementById('rolLogin').value;
+            const pass = document.getElementById('passLogin').value.trim();
+            const errBox = document.getElementById('alertaErrorLogin');
+
+            if (usandoXAMPP) {
+                let d = new FormData();
+                d.append('accion', 'login');
+                d.append('rol', rol);
+                d.append('password', pass);
+
+                fetch('api.php', { method: 'POST', body: d })
+                    .then(r => r.json())
+                    .then(res => {
+                        if (res.ok) {
+                            errBox.style.display = 'none';
+                            iniciarSesionUsuario(res.usuario);
+                        } else {
+                            errBox.style.display = 'block';
+                            errBox.innerText = '❌ ' + res.mensaje;
+                        }
+                    });
+            } else {
+                const usr = dbData.usuarios.find(u => u.rol === rol && u.password === pass);
+                if (usr) {
+                    errBox.style.display = 'none';
+                    iniciarSesionUsuario(usr);
+                } else {
+                    errBox.style.display = 'block';
+                    errBox.innerText = '❌ Contraseña incorrecta para este rol.';
+                }
+            }
+        }
+
+        function registrarNuevoCliente() {
+            const nombre = document.getElementById('regNombre').value.trim();
+            const correo = document.getElementById('regCorreo').value.trim();
+            const pass = document.getElementById('regPass').value.trim();
+
+            if (!nombre || !correo || pass.length < 4) {
+                return alert("Completa todos los campos y usa una contraseña de al menos 4 caracteres.");
+            }
+
+            if (usandoXAMPP) {
+                let d = new FormData();
+                d.append('accion', 'registrar_cliente');
+                d.append('nombre', nombre);
+                d.append('correo', correo);
+                d.append('password', pass);
+
+                fetch('api.php', { method: 'POST', body: d })
+                    .then(r => r.json())
+                    .then(res => {
+                        if (res.ok) {
+                            conectarServidor();
+                            iniciarSesionUsuario(res.usuario);
+                        }
+                    });
+            } else {
+                const nuevoUsr = {
+                    id_usuario: Date.now(),
+                    nombre: nombre,
+                    correo: correo,
+                    rol: 'cliente',
+                    password: pass,
+                    nivel_acceso: 'Edición de pedidos'
+                };
+                dbData.usuarios.push(nuevoUsr);
+                dbData.notificaciones.unshift({
+                    id: Date.now(),
+                    tipo: 'usuario',
+                    titulo: 'Nuevo Cliente Registrado',
+                    mensaje: `${nombre} (${correo}) creó una cuenta.`,
+                    fecha: 'Ahora mismo',
+                    leida: false
+                });
+                guardarLocal();
+                iniciarSesionUsuario(nuevoUsr);
+            }
+        }
+
+        function iniciarSesionUsuario(usr) {
+            usuarioActual = usr;
+            document.getElementById('pantallaBloqueo').style.display = 'none';
+            document.getElementById('appProtegida').style.display = 'block';
+            document.getElementById('textoRolActivo').innerText = `${usr.nombre} | ${usr.rol.toUpperCase()}`;
+
+            const menu = document.getElementById('menuDinamicoRol');
+            document.getElementById('entornoCliente').style.display = 'none';
+            document.getElementById('entornoConductor').style.display = 'none';
+            document.getElementById('entornoAdmin').style.display = 'none';
+            document.getElementById('btnCarritoNav').style.display = 'none';
+            document.getElementById('btnNotifAdmin').style.display = 'none';
+
+            if (usr.rol === 'cliente') {
+                document.getElementById('entornoCliente').style.display = 'block';
+                document.getElementById('btnCarritoNav').style.display = 'inline-block';
+                menu.innerHTML = `
+                    <li class="nav-item"><a class="nav-link active fw-bold" href="#catalogo" onclick="mostrarSeccionCliente('tienda')">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#favoritos" onclick="mostrarSeccionCliente('tienda')">❤️ Favoritos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cotizador" onclick="mostrarSeccionCliente('tienda')">📐 Cotizador</a></li>
+                    <li class="nav-item"><a class="nav-link text-warning fw-bold" href="#" onclick="mostrarSeccionCliente('portal')">📦 Mis Pedidos y Garantías</a></li>
+                `;
+            } else if (usr.rol === 'conductor') {
+                document.getElementById('entornoConductor').style.display = 'block';
+                menu.innerHTML = `<li class="nav-item"><a class="nav-link active text-warning fw-bold" href="#">🚛 Registro de Llegadas a Obra</a></li>`;
+            } else if (usr.rol === 'admin') {
+                document.getElementById('entornoAdmin').style.display = 'block';
+                document.getElementById('btnNotifAdmin').style.display = 'inline-block';
+                menu.innerHTML = `<li class="nav-item"><a class="nav-link active text-warning fw-bold" href="#">🔐 Panel Administrativo Central</a></li>`;
+            }
+
+            renderTodo();
+        }
+
+        function cerrarSesion() {
+            usuarioActual = null;
+            carrito = [];
+            document.getElementById('appProtegida').style.display = 'none';
+            document.getElementById('pantallaBloqueo').style.display = 'flex';
+            document.getElementById('passLogin').value = '';
+        }
+
+        function irInicioRol() {
+            if (usuarioActual && usuarioActual.rol === 'cliente') mostrarSeccionCliente('tienda');
+        }
+
+        function mostrarSeccionCliente(sec) {
+            document.getElementById('subVistaClienteTienda').style.display = sec === 'tienda' ? 'block' : 'none';
+            document.getElementById('subVistaClientePortal').style.display = sec === 'portal' ? 'block' : 'none';
+            window.scrollTo(0, 0);
+        }
+
+        // --- RENDERIZADO GENERAL ---
+        function filtrarCat(cat, btn) {
+            categoriaFiltro = cat;
+            document.querySelectorAll('#catalogo .btn-group .btn').forEach(b => {
+                b.classList.remove('btn-primary', 'active');
+                b.classList.add('btn-outline-primary');
+            });
+            btn.classList.remove('btn-outline-primary');
+            btn.classList.add('btn-primary', 'active');
+            renderTodo();
+        }
+
+        function renderTodo() {
+            const grid = document.getElementById('gridProductos');
+            const gridFav = document.getElementById('gridFavoritos');
+            const q = (document.getElementById('buscadorProd')?.value || '').toLowerCase();
+            grid.innerHTML = '';
+            gridFav.innerHTML = '';
+
+            dbData.productos.forEach(p => {
+                const esFav = dbData.favoritos.map(String).includes(String(p.id_producto));
+                const stock = parseInt(p.stock || 0);
+                const stockMin = parseInt(p.stockMinimo || p.stock_minimo || 5);
+                const stockBajo = stock <= stockMin;
+
+                const avisoReposicionHTML = stockBajo
+                    ? `<div class="stock-alert-box mt-2">⏳ Quedan solo <strong>${stock} ${p.unidad}</strong>. Si necesitas más cantidad, en aproximadamente <strong>5 días a 1 semana</strong> se completará tu pedido desde planta.</div>`
+                    : `<div class="small text-success fw-semibold mt-2">✅ Disponible inmediato: ${stock} ${p.unidad}</div>`;
+
+                const card = `
+                    <div class="col-md-6 col-lg-3">
+                        <div class="product-card h-100 d-flex flex-column">
+                            <div class="product-header-strip strip-${p.categoria}"></div>
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="badge bg-primary-subtle text-primary fw-bold">${p.categoria}</span>
+                                    <button class="btn btn-sm p-0 fs-5" onclick="toggleFavorito(${p.id_producto})">${esFav ? '❤️' : '🤍'}</button>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-1">${p.nombre}</h6>
+                                <p class="small text-muted mb-2">${p.descripcion}</p>
+                                ${avisoReposicionHTML}
+                                <div class="mt-auto pt-3">
+                                    <p class="fw-bold text-success fs-5 mb-2">$${parseFloat(p.precio).toLocaleString('es-MX')} <small class="text-muted fs-6">/ ${p.unidad}</small></p>
+                                    <button class="btn btn-cemex btn-sm w-100 rounded-3" onclick="agregarCarrito(${p.id_producto})">+ Agregar al Carrito</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+
+                if ((categoriaFiltro === 'Todos' || p.categoria === categoriaFiltro) &&
+                    (p.nombre.toLowerCase().includes(q) || p.descripcion.toLowerCase().includes(q))) {
+                    grid.innerHTML += card;
+                }
+                if (esFav) gridFav.innerHTML += card;
+            });
+
+            if (!gridFav.innerHTML) gridFav.innerHTML = '<p class="text-muted small mb-0">Toca 🤍 en cualquier material para guardarlo en favoritos.</p>';
+
+            // Reseñas
+            document.getElementById('listaResenas').innerHTML = dbData.resenas.map(r => `
+                <div class="border-bottom pb-2 mb-2">
+                    <strong>${r.cliente}</strong> <span class="text-warning">${'★'.repeat(r.estrellas)}</span>
+                    <p class="mb-0 small text-muted">${r.comentario}</p>
+                </div>`).join('');
+
+            // Pedidos Cliente
+            document.getElementById('tablaPedidosCliente').innerHTML = dbData.pedidos.map(p => {
+                let pct = p.estatus === 'Entregado' ? 100 : (p.estatus === 'En tránsito' ? 65 : 30);
+                let bg = p.estatus === 'Entregado' ? 'bg-success' : (p.estatus === 'En tránsito' ? 'bg-warning text-dark' : 'bg-info text-dark');
+                let nota = p.nota_reposicion ? `<div class="text-warning-emphasis small fw-bold mt-1">⏳ ${p.nota_reposicion}</div>` : '';
+                return `<tr>
+                    <td><strong>#${p.id_pedido}</strong></td>
+                    <td>${p.detalle}${nota}</td>
+                    <td class="fw-bold">$${parseFloat(p.total).toLocaleString('es-MX')}</td>
+                    <td style="min-width:140px;"><div class="progress" style="height:10px;"><div class="progress-bar ${bg}" style="width:${pct}%"></div></div></td>
+                    <td><span class="badge ${bg}">${p.estatus}</span></td>
+                </tr>`;
+            }).join('');
+
+            // Incidentes y Galería Cliente
+            document.getElementById('tablaIncidentesCliente').innerHTML = dbData.incidentes.map(i => `
+                <tr><td class="fw-bold text-danger">${i.tipo_falla}</td><td class="small">${i.descripcion}</td><td><span class="badge bg-success text-wrap">${i.resolucion_garantia}</span></td></tr>`).join('');
+
+            document.getElementById('gridGaleria').innerHTML = dbData.galeria.map(g => `
+                <div class="col-md-4"><div class="card border-0 shadow-sm rounded-3 h-100 overflow-hidden"><img src="${g.url_imagen}" class="card-img-top" style="height:150px;object-fit:cover;"><div class="card-body p-3"><h6 class="fw-bold mb-1">${g.nombre_obra}</h6><p class="small text-muted mb-0">${g.observaciones}</p></div></div></div>`).join('');
+
+            // Llegadas Chofer
+            const htmlLlegadas = dbData.llegadas.map(l => `
+                <tr><td>${l.conductor}</td><td class="fw-bold text-primary">${l.hora_llegada} hrs</td><td>${l.motivo_demora}</td></tr>`).join('');
+            document.getElementById('tablaLlegadas').innerHTML = htmlLlegadas;
+            document.getElementById('tablaLlegadasAdmin').innerHTML = htmlLlegadas;
+
+            // --- TABLAS ADMIN ---
+            let stockBajoCount = 0;
+            document.getElementById('tablaProductosAdmin').innerHTML = dbData.productos.map(p => {
+                const stock = parseInt(p.stock || 0);
+                const stockMin = parseInt(p.stockMinimo || p.stock_minimo || 5);
+                const bajo = stock <= stockMin;
+                if (bajo) stockBajoCount++;
+                return `<tr class="${bajo ? 'table-warning' : ''}">
+                    <td><span class="badge bg-primary">${p.categoria}</span></td>
+                    <td><strong>${p.nombre}</strong><br><small class="text-muted">${p.descripcion}</small></td>
+                    <td class="fw-bold text-success">$${parseFloat(p.precio).toLocaleString('es-MX')} / ${p.unidad}</td>
+                    <td>
+                        <span class="badge ${bajo ? 'bg-danger' : 'bg-success'} fs-6">${stock} ${p.unidad}</span>
+                        ${bajo ? '<div class="small text-danger fw-bold">¡Próximo a agotarse!</div>' : ''}
+                    </td>
+                    <td>${stockMin} ${p.unidad}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-success fw-bold me-1" onclick="reabastecerStock(${p.id_producto})">+30 Stock</button>
+                        <button class="btn btn-sm btn-outline-primary me-1" onclick="abrirModalProducto(${p.id_producto})">✏️</button>
+                        <button class="btn btn-sm btn-outline-danger" onclick="eliminarProductoAdmin(${p.id_producto})">🗑️</button>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            let sumaVentas = 0;
+            document.getElementById('tablaPedidosAdmin').innerHTML = dbData.pedidos.map(p => {
+                sumaVentas += parseFloat(p.total);
+                return `<tr>
+                    <td>#${p.id_pedido}</td><td>${p.cliente}</td><td>${p.detalle}</td>
+                    <td class="fw-bold">$${parseFloat(p.total).toLocaleString('es-MX')}</td>
+                    <td class="d-flex gap-2">
+                        <select id="pedEst_${p.id_pedido}" class="form-select form-select-sm">
+                            <option ${p.estatus==='En planta'?'selected':''}>En planta</option>
+                            <option ${p.estatus==='En tránsito'?'selected':''}>En tránsito</option>
+                            <option ${p.estatus==='Entregado'?'selected':''}>Entregado</option>
+                        </select>
+                        <button class="btn btn-sm btn-dark" onclick="actualizarPedidoAdmin(${p.id_pedido})">Guardar</button>
+                    </td>
+                </tr>`;
+            }).join('');
+
+            document.getElementById('tablaUsuariosAdmin').innerHTML = dbData.usuarios.map(u => `
+                <tr>
+                    <td><strong>${u.nombre}</strong></td>
+                    <td class="small text-muted">${u.correo || ''}</td>
+                    <td><span class="badge bg-secondary">${u.rol.toUpperCase()}</span></td>
+                    <td><code>${u.password}</code></td>
+                    <td>
+                        <select id="acc_${u.id_usuario}" class="form-select form-select-sm" onchange="guardarAcceso(${u.id_usuario})">
+                            <option ${u.nivel_acceso==='Solo lectura'?'selected':''}>Solo lectura</option>
+                            <option ${u.nivel_acceso==='Edición de pedidos'?'selected':''}>Edición de pedidos</option>
+                            <option ${u.nivel_acceso==='Aprobación de pagos'?'selected':''}>Aprobación de pagos</option>
+                            <option ${u.nivel_acceso==='Registro de llegadas'?'selected':''}>Registro de llegadas</option>
+                            <option ${u.nivel_acceso==='Control total'?'selected':''}>Control total</option>
+                        </select>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary me-1" onclick="abrirModalUsuario(${u.id_usuario})">✏️</button>
+                        ${u.id_usuario > 3 ? `<button class="btn btn-sm btn-outline-danger" onclick="eliminarUsuarioAdmin(${u.id_usuario})">🗑️</button>` : ''}
+                    </td>
+                </tr>`).join('');
+
+            document.getElementById('tablaIncidentesAdmin').innerHTML = dbData.incidentes.map((i, idx) => `
+                <tr>
+                    <td class="fw-bold text-danger small">${i.tipo_falla}</td>
+                    <td class="small">${i.descripcion}</td>
+                    <td>
+                        <div class="input-group input-group-sm">
+                            <input type="text" id="resGar_${i.id_incidente || idx}" class="form-control" value="${i.resolucion_garantia}">
+                            <button class="btn btn-success" onclick="guardarGarantiaAdmin(${i.id_incidente || idx})">✔</button>
+                        </div>
+                    </td>
+                </tr>`).join('');
+
+            document.getElementById('adminVentasTotal').innerText = '$' + sumaVentas.toLocaleString('es-MX', {minimumFractionDigits: 2});
+            document.getElementById('adminPedidosCount').innerText = dbData.pedidos.length;
+            document.getElementById('adminStockBajoCount').innerText = stockBajoCount;
+            document.getElementById('adminIncidentesCount').innerText = dbData.incidentes.length;
+
+            renderNotificaciones();
+            renderCarrito();
+        }
+
+        // --- NOTIFICACIONES ---
+        function renderNotificaciones() {
+            const noLeidas = dbData.notificaciones.filter(n => !n.leida).length;
+            document.getElementById('badgeNotifAdmin').innerText = noLeidas;
+            document.getElementById('countNotifInline').innerText = noLeidas;
+
+            document.getElementById('listaNotificaciones').innerHTML = dbData.notificaciones.map(n => `
+                <div class="card p-3 mb-2 border-0 shadow-sm ${n.tipo === 'stock' ? 'notif-item-stock' : (!n.leida ? 'notif-item-unread' : '')}">
+                    <div class="d-flex justify-content-between">
+                        <strong class="small ${n.tipo === 'stock' ? 'text-danger' : 'text-primary'}">${n.titulo}</strong>
+                        <small class="text-muted">${n.fecha}</small>
+                    </div>
+                    <p class="small mb-0 mt-1">${n.mensaje}</p>
+                </div>`).join('') || '<p class="text-muted text-center small my-4">Sin notificaciones pendientes.</p>';
+        }
+
+        function marcarNotifsLeidas() {
+            let d = new FormData();
+            d.append('accion', 'marcar_leidas');
+            enviarAPI(d, () => dbData.notificaciones.forEach(n => n.leida = true));
+        }
+
+        function limpiarNotifs() {
+            dbData.notificaciones = [];
+            guardarLocal();
+        }
+
+        // --- CARRITO Y COMPRA CON ALERTA DE 5 DÍAS A 1 SEMANA ---
+        function agregarCarrito(id, cant = 1) {
+            const p = dbData.productos.find(x => x.id_producto == id);
+            const item = carrito.find(x => x.id_producto == id);
+            if (item) item.cantidad += cant; else carrito.push({...p, cantidad: cant});
+            renderCarrito();
+        }
+
+        function editarCantidad(id, delta) {
+            const item = carrito.find(x => x.id_producto == id);
+            item.cantidad += delta;
+            if (item.cantidad <= 0) borrarItem(id); else renderCarrito();
+        }
+
+        function borrarItem(id) {
+            carrito = carrito.filter(x => x.id_producto != id);
+            renderCarrito();
+        }
+
+        function renderCarrito() {
+            const cont = document.getElementById('listaCarrito');
+            const avisoBox = document.getElementById('avisoStockCarrito');
+            let total = 0, count = 0, requiereReposicion = false;
+
+            cont.innerHTML = carrito.map(i => {
+                total += i.precio * i.cantidad;
+                count += i.cantidad;
+                const prodActual = dbData.productos.find(x => x.id_producto == i.id_producto);
+                const stockDisp = prodActual ? parseInt(prodActual.stock) : 0;
+                const stockMin = prodActual ? parseInt(prodActual.stockMinimo || prodActual.stock_minimo || 5) : 5;
+
+                if (i.cantidad > stockDisp || stockDisp <= stockMin) requiereReposicion = true;
+
+                return `<div class="border-bottom py-2">
+                    <div class="d-flex justify-content-between"><strong>${i.nombre}</strong><button class="btn btn-sm text-danger p-0" onclick="borrarItem(${i.id_producto})">🗑️</button></div>
+                    ${i.cantidad > stockDisp ? `<div class="text-danger small fw-bold">⚠️ Solicitas ${i.cantidad} ${i.unidad} (disponible inmediato: ${stockDisp}).</div>` : ''}
+                    <div class="d-flex justify-content-between align-items-center mt-1">
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-secondary" onclick="editarCantidad(${i.id_producto}, -1)">-</button>
+                            <span class="btn btn-light disabled text-dark fw-bold">${i.cantidad} ${i.unidad}</span>
+                            <button class="btn btn-secondary" onclick="editarCantidad(${i.id_producto}, 1)">+</button>
+                        </div>
+                        <span class="fw-bold text-success">$${(i.precio * i.cantidad).toLocaleString('es-MX')}</span>
+                    </div>
+                </div>`;
+            }).join('') || '<p class="text-muted text-center my-4">Tu carrito está vacío.</p>';
+
+            if (requiereReposicion && carrito.length > 0) {
+                avisoBox.style.display = 'block';
+                avisoBox.innerHTML = '⏳ <strong>Aviso de Disponibilidad:</strong> Debido a la alta demanda o cantidad solicitada, en aproximadamente <strong>5 días a 1 semana</strong> se completará la cantidad total de productos que necesitas.';
+            } else {
+                avisoBox.style.display = 'none';
+            }
+
+            document.getElementById('badgeCarrito').innerText = count;
+            document.getElementById('totalCarrito').innerText = '$' + total.toLocaleString('es-MX', {minimumFractionDigits: 2}) + ' MXN';
+        }
+
+        function confirmarCompra() {
+            if (!carrito.length) return alert("Agrega productos al carrito primero.");
+            const cliente = usuarioActual ? usuarioActual.nombre : 'Constructora Bajío S.A.';
+            const detalle = carrito.map(i => `${i.cantidad} ${i.unidad} ${i.nombre}`).join(", ");
+            const total = carrito.reduce((s, i) => s + (i.precio * i.cantidad), 0);
+
+            let huboStockBajo = false;
+            carrito.forEach(item => {
+                const p = dbData.productos.find(x => x.id_producto == item.id_producto);
+                if (p && (item.cantidad > p.stock || (p.stock - item.cantidad) <= (p.stockMinimo || p.stock_minimo || 5))) {
+                    huboStockBajo = true;
+                }
+            });
+
+            const notaRep = huboStockBajo ? 'En aproximadamente 5 días a 1 semana se completará la cantidad total solicitada.' : '';
+
+            let d = new FormData();
+            d.append('accion', 'nuevo_pedido');
+            d.append('cliente', cliente);
+            d.append('detalle', detalle);
+            d.append('total', total);
+            d.append('nota_reposicion', notaRep);
+            d.append('items', JSON.stringify(carrito));
+
+            enviarAPI(d, () => {
+                carrito.forEach(item => {
+                    const p = dbData.productos.find(x => x.id_producto == item.id_producto);
+                    if (p) {
+                        p.stock = Math.max(0, p.stock - item.cantidad);
+                        if (p.stock <= (p.stockMinimo || 5)) {
+                            dbData.notificaciones.unshift({
+                                id: Date.now() + Math.random(),
+                                tipo: 'stock',
+                                titulo: '⚠️ Stock próximo a agotarse',
+                                mensaje: `${p.nombre} bajó a ${p.stock} ${p.unidad}. Cliente notificado de entrega en 5 días a 1 semana.`,
+                                fecha: 'Ahora mismo',
+                                leida: false
+                            });
+                        }
+                    }
+                });
+                dbData.pedidos.unshift({
+                    id_pedido: Math.floor(102 + Math.random() * 899),
+                    cliente: cliente,
+                    detalle: detalle,
+                    total: total,
+                    estatus: 'En planta',
+                    nota_reposicion: notaRep
+                });
+                alert(huboStockBajo
+                    ? "✅ Pedido registrado. Aviso: En aproximadamente 5 días a 1 semana se completará la cantidad total de productos que necesitas."
+                    : "✅ Orden de pedido registrada en planta.");
+            });
+
+            carrito = [];
+            renderCarrito();
+        }
+
+        // --- ACCIONES CRUD ADMIN ---
+        function abrirModalProducto(id = null) {
+            if (id) {
+                const p = dbData.productos.find(x => x.id_producto == id);
+                document.getElementById('tituloModalProd').innerText = 'Editar Producto';
+                document.getElementById('editProdId').value = p.id_producto;
+                document.getElementById('editProdCat').value = p.categoria;
+                document.getElementById('editProdNombre').value = p.nombre;
+                document.getElementById('editProdDesc').value = p.descripcion;
+                document.getElementById('editProdUnidad').value = p.unidad;
+                document.getElementById('editProdPrecio').value = p.precio;
+                document.getElementById('editProdStock').value = p.stock;
+                document.getElementById('editProdStockMin').value = p.stockMinimo || p.stock_minimo || 5;
+            } else {
+                document.getElementById('tituloModalProd').innerText = 'Nuevo Producto';
+                document.getElementById('editProdId').value = '';
+                document.getElementById('editProdNombre').value = '';
+                document.getElementById('editProdDesc').value = '';
+                document.getElementById('editProdUnidad').value = 'Tonelada';
+                document.getElementById('editProdPrecio').value = '';
+                document.getElementById('editProdStock').value = '20';
+                document.getElementById('editProdStockMin').value = '5';
+            }
+            modalProdObj.show();
+        }
+
+        function guardarProductoAdmin() {
+            const id = document.getElementById('editProdId').value || 0;
+            const cat = document.getElementById('editProdCat').value;
+            const nom = document.getElementById('editProdNombre').value.trim();
+            const desc = document.getElementById('editProdDesc').value.trim();
+            const uni = document.getElementById('editProdUnidad').value.trim();
+            const precio = parseFloat(document.getElementById('editProdPrecio').value);
+            const stock = parseInt(document.getElementById('editProdStock').value);
+            const stockMin = parseInt(document.getElementById('editProdStockMin').value);
+
+            if (!nom || isNaN(precio)) return alert("Completa nombre y precio.");
+
+            let d = new FormData();
+            d.append('accion', 'guardar_producto');
+            d.append('id_producto', id);
+            d.append('categoria', cat);
+            d.append('nombre', nom);
+            d.append('descripcion', desc);
+            d.append('unidad', uni);
+            d.append('precio', precio);
+            d.append('stock', stock);
+            d.append('stock_minimo', stockMin);
+
+            enviarAPI(d, () => {
+                if (id > 0) {
+                    const p = dbData.productos.find(x => x.id_producto == id);
+                    Object.assign(p, { categoria: cat, nombre: nom, descripcion: desc, unidad: uni, precio, stock, stockMinimo: stockMin });
+                } else {
+                    dbData.productos.push({ id_producto: Date.now(), categoria: cat, nombre: nom, descripcion: desc, unidad: uni, precio, stock, stockMinimo: stockMin });
+                }
+            });
+            modalProdObj.hide();
+        }
+
+        function reabastecerStock(id) {
+            let d = new FormData();
+            d.append('accion', 'reabastecer_stock');
+            d.append('id_producto', id);
+            enviarAPI(d, () => {
+                const p = dbData.productos.find(x => x.id_producto == id);
+                if (p) p.stock = parseInt(p.stock) + 30;
+            });
+        }
+
+        function eliminarProductoAdmin(id) {
+            if (!confirm("¿Eliminar este producto?")) return;
+            let d = new FormData();
+            d.append('accion', 'eliminar_producto');
+            d.append('id_producto', id);
+            enviarAPI(d, () => dbData.productos = dbData.productos.filter(x => x.id_producto != id));
+        }
+
+        function abrirModalUsuario(id = null) {
+            if (id) {
+                const u = dbData.usuarios.find(x => x.id_usuario == id);
+                document.getElementById('tituloModalUsr').innerText = 'Editar Usuario';
+                document.getElementById('editUsrId').value = u.id_usuario;
+                document.getElementById('editUsrNombre').value = u.nombre;
+                document.getElementById('editUsrCorreo').value = u.correo || '';
+                document.getElementById('editUsrRol').value = u.rol;
+                document.getElementById('editUsrPass').value = u.password;
+                document.getElementById('editUsrAcceso').value = u.nivel_acceso;
+            } else {
+                document.getElementById('tituloModalUsr').innerText = 'Agregar Nuevo Usuario';
+                document.getElementById('editUsrId').value = '';
+                document.getElementById('editUsrNombre').value = '';
+                document.getElementById('editUsrCorreo').value = '';
+                document.getElementById('editUsrRol').value = 'cliente';
+                document.getElementById('editUsrPass').value = '';
+                document.getElementById('editUsrAcceso').value = 'Edición de pedidos';
+            }
+            modalUsrObj.show();
+        }
+
+        function guardarUsuarioAdmin() {
+            const id = document.getElementById('editUsrId').value || 0;
+            const nombre = document.getElementById('editUsrNombre').value.trim();
+            const correo = document.getElementById('editUsrCorreo').value.trim();
+            const rol = document.getElementById('editUsrRol').value;
+            const password = document.getElementById('editUsrPass').value.trim();
+            const nivel_acceso = document.getElementById('editUsrAcceso').value;
+
+            if (!nombre || !password) return alert("Nombre y contraseña obligatorios.");
+
+            let d = new FormData();
+            d.append('accion', 'guardar_usuario');
+            d.append('id_usuario', id);
+            d.append('nombre', nombre);
+            d.append('correo', correo);
+            d.append('rol', rol);
+            d.append('password', password);
+            d.append('nivel_acceso', nivel_acceso);
+
+            enviarAPI(d, () => {
+                if (id > 0) {
+                    const u = dbData.usuarios.find(x => x.id_usuario == id);
+                    Object.assign(u, { nombre, correo, rol, password, nivel_acceso });
+                } else {
+                    dbData.usuarios.push({ id_usuario: Date.now(), nombre, correo, rol, password, nivel_acceso });
+                }
+            });
+            modalUsrObj.hide();
+        }
+
+        function eliminarUsuarioAdmin(id) {
+            if (!confirm("¿Eliminar usuario?")) return;
+            let d = new FormData();
+            d.append('accion', 'eliminar_usuario');
+            d.append('id_usuario', id);
+            enviarAPI(d, () => dbData.usuarios = dbData.usuarios.filter(x => x.id_usuario != id));
+        }
+
+        function guardarAcceso(id) {
+            const nivel = document.getElementById('acc_' + id).value;
+            let d = new FormData();
+            d.append('accion', 'cambiar_acceso');
+            d.append('id_usuario', id);
+            d.append('nivel', nivel);
+            enviarAPI(d, () => {
+                const u = dbData.usuarios.find(x => x.id_usuario == id);
+                if (u) u.nivel_acceso = nivel;
+            });
+        }
+
+        function actualizarPedidoAdmin(id) {
+            const est = document.getElementById('pedEst_' + id).value;
+            let d = new FormData();
+            d.append('accion', 'cambiar_estatus_pedido');
+            d.append('id_pedido', id);
+            d.append('estatus', est);
+            enviarAPI(d, () => {
+                const p = dbData.pedidos.find(x => x.id_pedido == id);
+                if (p) p.estatus = est;
+            });
+        }
+
+        function guardarGarantiaAdmin(id) {
+            const res = document.getElementById('resGar_' + id).value;
+            let d = new FormData();
+            d.append('accion', 'resolver_garantia');
+            d.append('id_incidente', id);
+            d.append('resolucion', res);
+            enviarAPI(d, () => {
+                if (dbData.incidentes[id]) dbData.incidentes[id].resolucion_garantia = res;
+            });
+        }
+
+        // --- ACCIONES CLIENTE / CHOFER ---
+        function toggleFavorito(id) {
+            let d = new FormData();
+            d.append('accion', 'toggle_favorito');
+            d.append('id_producto', id);
+            enviarAPI(d, () => {
+                const s = String(id);
+                if (dbData.favoritos.map(String).includes(s)) dbData.favoritos = dbData.favoritos.filter(x => String(x) !== s);
+                else dbData.favoritos.push(s);
+            });
+        }
+
+        function enviarIncidente() {
+            const falla = document.getElementById('repFalla').value;
+            const desc = document.getElementById('repDesc').value.trim();
+            if (!desc) return alert("Describe los detalles.");
+            const cli = usuarioActual ? usuarioActual.nombre : 'Cliente';
+            let d = new FormData();
+            d.append('accion', 'nuevo_incidente');
+            d.append('cliente', cli);
+            d.append('falla', falla);
+            d.append('desc', desc);
+            enviarAPI(d, () => dbData.incidentes.unshift({ tipo_falla: falla, descripcion: desc, resolucion_garantia: 'En revisión por laboratorio de planta' }));
+            document.getElementById('repDesc').value = '';
+        }
+
+        function guardarFotoObra() {
+            const obra = document.getElementById('fotoObra').value.trim();
+            const url = document.getElementById('fotoUrl').value.trim();
+            const obs = document.getElementById('fotoObs').value.trim();
+            if (!obra) return alert("Escribe el nombre de la obra.");
+            const cli = usuarioActual ? usuarioActual.nombre : 'Cliente';
+            let d = new FormData();
+            d.append('accion', 'nueva_foto');
+            d.append('cliente', cli);
+            d.append('obra', obra);
+            d.append('url', url);
+            d.append('obs', obs);
+            enviarAPI(d, () => dbData.galeria.unshift({ nombre_obra: obra, url_imagen: url, observaciones: obs }));
+            document.getElementById('fotoObra').value = '';
+            document.getElementById('fotoObs').value = '';
+        }
+
+        function ponerHoraActual() {
+            document.getElementById('horaLlegada').value = new Date().toTimeString().slice(0, 5);
+        }
+
+        function registrarLlegada() {
+            const hora = document.getElementById('horaLlegada').value;
+            const demora = document.getElementById('motivoDemora').value;
+            const chofer = usuarioActual ? usuarioActual.nombre : 'Chofer';
+            let d = new FormData();
+            d.append('accion', 'llegada_conductor');
+            d.append('conductor', chofer);
+            d.append('hora', hora);
+            d.append('demora', demora);
+            enviarAPI(d, () => dbData.llegadas.unshift({ conductor: chofer, hora_llegada: hora, motivo_demora: demora }));
+        }
+
+        function setEstrellas(n) {
+            estrellasSeleccionadas = n;
+            document.querySelectorAll('.star-btn').forEach((el, idx) => el.classList.toggle('active', idx < n));
+        }
+
+        function enviarResena() {
+            const com = document.getElementById('textoResena').value.trim();
+            if (!com) return alert("Escribe un comentario.");
+            const cli = usuarioActual ? usuarioActual.nombre : 'Cliente';
+            let d = new FormData();
+            d.append('accion', 'nueva_resena');
+            d.append('cliente', cli);
+            d.append('estrellas', estrellasSeleccionadas);
+            d.append('comentario', com);
+            enviarAPI(d, () => dbData.resenas.unshift({ cliente: cli, estrellas: estrellasSeleccionadas, comentario: com }));
+            document.getElementById('textoResena').value = '';
+        }
+
+        function calcularObra() {
+            const l = parseFloat(document.getElementById('cLargo').value);
+            const a = parseFloat(document.getElementById('cAncho').value);
+            const g = parseFloat(document.getElementById('cGrosor').value);
+            const m = parseFloat(document.getElementById('cMargen').value);
+            if (!l || !a || !g || l <= 0 || a <= 0 || g <= 0) return alert("Ingresa medidas válidas.");
+            const m3 = Math.ceil(l * a * g * m);
+            const ton = (m3 * 0.35).toFixed(2);
+            const box = document.getElementById('resultadoObra');
+            box.style.display = 'block';
+            box.innerHTML = `<div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div><strong>Cálculo Exacto:</strong> <span class="fs-5 fw-bold text-primary">${m3} m³ de Concreto</span> (o ${ton} Toneladas de Cemento).</div>
+                <button class="btn btn-dark btn-sm fw-bold" onclick="agregarCarrito(3, ${m3})">+ Agregar ${m3} m³ al Carrito</button>
+            </div>`;
+        }
+    </script>
+</body>
+</html>
